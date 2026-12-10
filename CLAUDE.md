@@ -64,9 +64,11 @@ vercel.json       Config de despliegue (cleanUrls, headers)
 - La planilla y cualquier `.xlsx/.xls/.csv` **no se versionan** (ver `.gitignore`); tampoco
   los artefactos generados (`scripts/seed.sql`, `scripts/update-premios.sql`,
   `supabase/setup-novena-cia.sql`).
-- **Respaldos** (fuera del repo, no versionados): en `../_backups/` hay snapshots `.zip`
-  del proyecto. La historia placeholder que vivía antes en este remoto quedó guardada en
-  `premios-9cia-remoto-original.bundle` y en la rama local `respaldo-remoto-premios9cia`.
+- **Respaldos antiguos:** esta guía mencionaba snapshots `.zip` en `../_backups/`, el archivo
+  `premios-9cia-remoto-original.bundle` y la rama local `respaldo-remoto-premios9cia`. Al
+  **10-12-2026** no se encontraron (la rama tampoco está en `origin`): no cuentes con ellos.
+- **Notas solo locales:** en `datos/docs-locales/` (ignorada por Git) están las guías de la
+  carpeta de trabajo anterior, entre ellas `CLAUDE.premios-local.md`.
 
 ## Supabase (proyecto compartido)
 
@@ -99,8 +101,9 @@ vercel.json       Config de despliegue (cleanUrls, headers)
   Actions lo deja en `disabled_inactivity`. Ya pasó una vez, entre el 07-07 y el 09-09-2026:
   dejó de correr sin aviso visible. Verificar y reactivar con:
   `gh workflow list --repo waldoramos2023-ui/premios-9cia` y
-  `gh workflow enable keep-alive.yml --repo waldoramos2023-ui/premios-9cia`. El commit del
-  09-09-2026 reinició el contador, así que el próximo riesgo aparece hacia **noviembre de 2026**; el PR #5 (13-10-2026) lo reinició, así que ahora es **diciembre de 2026**.
+  `gh workflow enable keep-alive.yml --repo waldoramos2023-ui/premios-9cia`. El plazo corre desde
+  el último commit: antes de que se cumplan los 60 días hay que haber fusionado algún cambio en
+  `main`. Fusionada esta nota (diciembre de 2026), el próximo riesgo es hacia **febrero de 2027**.
 - **Para editar archivos bajo `.github/workflows/` hace falta un token con scope `workflow`.**
   Sin él, el push se rechaza con *"refusing to allow an OAuth App to create or update
   workflow"*. Se agrega con `gh auth refresh -h github.com -s workflow` (ese endpoint puede
@@ -108,7 +111,7 @@ vercel.json       Config de despliegue (cleanUrls, headers)
   archivo desde la web de GitHub.
 - **Hay un segundo keep-alive**, en el Mac de Waldo (launchd, 3 veces al día). Se cubren
   mutuamente: Actions sigue vivo con el Mac apagado, y launchd sigue vivo si Actions se
-  deshabilita. Está documentado en el `CLAUDE.md` de la carpeta local de trabajo, que es un
+  deshabilita. Está documentado en `datos/docs-locales/CLAUDE.premios-local.md`, que es un
   archivo **distinto** de éste.
 - **Login admin:** Supabase Auth (correo + contraseña). El usuario debe existir en
   **Authentication** de este proyecto y su correo estar en `bomba_admins`.
